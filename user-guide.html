@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON-T1 Pro 射手上手指南 | 智慧電子靶道快速操作手冊</title>
+  <style>
+    :root {
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #283548;
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --accent-gold: #fbbf24;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-sub: #cbd5e1;
+      --border-color: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    /* Top Hero Header */
+    .hero-banner {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 3px solid var(--accent-gold);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-sub);
+      max-width: 680px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    .quick-jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-jump {
+      background: #334155;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .btn-jump:hover {
+      background: var(--primary);
+      color: #0f172a;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 2.5rem auto 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Sections */
+    .section-wrap {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-icon {
+      font-size: 1.8rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Step Cards (1-2-3) */
+    .step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      transition: all 0.2s;
+    }
+
+    .step-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .step-number {
+      width: 36px;
+      height: 36px;
+      background: var(--primary);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+
+    .step-card p {
+      font-size: 0.92rem;
+      color: var(--text-sub);
+    }
+
+    /* Interactive Game Selector */
+    .game-tab-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .game-tab-btn {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .game-tab-btn:hover {
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .game-tab-btn.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
+    }
+
+    .game-detail-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .game-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .game-title-wrap h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .game-tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .game-content-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .game-info-block {
+      background: #151f30;
+      border-radius: 10px;
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .game-info-block h4 {
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .game-info-block ul {
+      margin-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* Secret Unlock Feature Card */
+    .pro-unlock-card {
+      background: linear-gradient(135deg, #1e293b 0%, #152238 100%);
+      border: 2px solid var(--accent-gold);
+      border-radius: 14px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15);
+    }
+
+    .pro-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .pro-badge {
+      background: var(--accent-gold);
+      color: #000;
+      font-weight: 900;
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    /* Sight Adjustment Interactive Tool */
+    .sight-tool {
+      background: #131c2e;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .sight-tool-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .sight-tool-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .target-clicker {
+      width: 220px;
+      height: 220px;
+      background: #090e17;
+      border: 2px solid #475569;
+      border-radius: 50%;
+      position: relative;
+      margin: 0 auto;
+      cursor: crosshair;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .target-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .target-ring.r1 { width: 160px; height: 160px; }
+    .target-ring.r2 { width: 100px; height: 100px; }
+    .target-ring.r3 { width: 40px; height: 40px; background: rgba(245,158,11,0.2); border-color: var(--accent-gold); }
+
+    .crosshair-h { position: absolute; width: 100%; height: 1px; background: rgba(255,255,255,0.2); }
+    .crosshair-v { position: absolute; height: 100%; width: 1px; background: rgba(255,255,255,0.2); }
+
+    .impact-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--accent-red);
+      border-radius: 50%;
+      position: absolute;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px var(--accent-red);
+      pointer-events: none;
+      transition: all 0.2s;
+    }
+
+    .sight-advice-result {
+      background: #1e293b;
+      border-left: 4px solid var(--accent-gold);
+      padding: 1.25rem;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .sight-advice-result h4 {
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .sight-advice-result p {
+      color: #f1f5f9;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      padding: 1rem 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-q:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .faq-a {
+      padding: 0 1.25rem 1.25rem 1.25rem;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      padding-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-action-primary {
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-action-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 0 12px rgba(56,189,248,0.5);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Hero Header -->
+  <header class="hero-banner">
+    <div class="hero-badge">🎯 射手專用指南・快速上手手冊</div>
+    <h1 class="hero-title">IRON-T1 Pro 靶道操作指南</h1>
+    <p class="hero-subtitle">
+      歡迎來到智慧電子靶場！這裡為您整理了最簡單、最直覺的開局流程與射擊秘技，讓您每一槍都打得又準又過癮！
+    </p>
+    <div class="quick-jump-bar">
+      <a class="btn-jump" href="#sec-quick-start">🚀 三步開局</a>
+      <a class="btn-jump" href="#sec-game-modes">🎮 五大模式攻略</a>
+      <a class="btn-jump" href="#sec-pro-mode">🏆 切換 PRO 專業版</a>
+      <a class="btn-jump" href="#sec-sight-calc">🎯 瞄具調校神器</a>
+      <a class="btn-jump" href="#sec-qr-share">📲 手機存成績單</a>
+      <a class="btn-jump" href="#sec-faq">❓ 常見問題</a>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- Section 1: Quick Start -->
+    <section class="section-wrap" id="sec-quick-start">
+      <div class="section-header">
+        <span class="section-icon">🚀</span>
+        <h2 class="section-title">三步快速開局</h2>
+      </div>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>查看平板狀態</h3>
+          <p>
+            走到靶位前，平板若顯示「已連線」即可開始；若顯示未連線，點擊左上角的 <strong>【連線】</strong> 按鈕，1 秒內自動完成連線！
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>挑選訓練模式</h3>
+          <p>
+            平板下方有 5 大模式按鈕（歸零、追蹤、方塊殺手、限時方塊、雙人競賽）。輕點一下，實體靶面會倒數 <code>3-2-1</code> 並鳴響提示音！
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>瞄準目標開火</h3>
+          <p>
+            瞄準亮起的高亮度方塊扣動扳機！每擊中一發，靶面與平板會同步閃爍命中燈效與累積得分。隨時點擊 <strong>【STOP】</strong> 即可結算！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Game Modes Selector -->
+    <section class="section-wrap" id="sec-game-modes">
+      <div class="section-header">
+        <span class="section-icon">🎮</span>
+        <h2 class="section-title">五大訓練模式深度指南</h2>
+      </div>
+
+      <p style="color: var(--text-sub); margin-bottom: 1rem;">
+        💡 <strong>實用小技巧</strong>：在平板上<strong>「長按」</strong>任何模式按鈕，螢幕就會直接跳出該模式的戰術指南對話框喔！
+      </p>
+
+      <!-- Tabs -->
+      <div class="game-tab-bar">
+        <button class="game-tab-btn active" onclick="switchGameMode(1)">🎯 歸零射擊 (Zero Shot)</button>
+        <button class="game-tab-btn" onclick="switchGameMode(2)">⚡ 追蹤射擊 (Tracer)</button>
+        <button class="game-tab-btn" onclick="switchGameMode(3)">🧱 方塊殺手 (Block Killer)</button>
+        <button class="game-tab-btn" onclick="switchGameMode(4)">⏱️ 限時方塊 (Block Timer)</button>
+        <button class="game-tab-btn" onclick="switchGameMode(5)">⚔️ 雙人競賽 (Double Race)</button>
+      </div>
+
+      <!-- Card Display -->
+      <div class="game-detail-card" id="gameDetailCard">
+        <!-- Injected by JS -->
+      </div>
+    </section>
+
+    <!-- Section 3: PRO Mode Unlock -->
+    <section class="section-wrap" id="sec-pro-mode">
+      <div class="section-header">
+        <span class="section-icon">🏆</span>
+        <h2 class="section-title">如何切換「專業版 (PRO)」？</h2>
+      </div>
+
+      <div class="pro-unlock-card">
+        <div class="pro-header">
+          <span class="pro-badge">隱藏手勢解鎖</span>
+          <h3 style="font-size: 1.3rem; color: #ffffff;">在平板 Logo 連點 10 下，解鎖進階分析！</h3>
+        </div>
+        <p style="color: var(--text-sub); margin-bottom: 1.25rem;">
+          系統預設為純淨直覺的休閒版。如果您想看<strong>彈著熱圖、風偏高低調整建議、出槍速度趨勢、四象限獵殺圖與手機 QR 碼下載</strong>，只需一指解鎖：
+        </p>
+
+        <div class="step-grid" style="margin-bottom: 0;">
+          <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+            <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">步驟 1：找到頂部 Logo</div>
+            <p style="font-size: 0.88rem;">找到平板主畫面正上方頂部的 <strong>IRON TARGET 圓形標誌 🎯</strong>。</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+            <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">步驟 2：快速敲擊 10 下</div>
+            <p style="font-size: 0.88rem;">在 2 秒內連續快速點擊 Logo 10 次。</p>
+          </div>
+          <div style="background: rgba(0,0,0,0.3); border-radius: 8px; padding: 1rem;">
+            <div style="font-weight: 700; color: var(--accent-gold); margin-bottom: 4px;">步驟 3：選擇 [1] 專業版</div>
+            <p style="font-size: 0.88rem;">彈出視窗點選 <code>[ 1 ] 專業版 (Pro)</code>，頂欄轉為深灰藍，所有高階功能立即開啟！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Sight Adjustment Tool -->
+    <section class="section-wrap" id="sec-sight-calc">
+      <div class="section-header">
+        <span class="section-icon">🛠️</span>
+        <h2 class="section-title">瞄具歸零調整神器（互動體驗）</h2>
+      </div>
+      <p style="color: var(--text-sub);">
+        打完歸零射擊後，不知道瞄準鏡旋鈕要轉哪一邊？在下方靶紙上<strong>「點選您的彈著落點」</strong>，模擬器會立即用白話文告訴您該如何旋轉瞄具：
+      </p>
+
+      <div class="sight-tool">
+        <div class="sight-tool-grid">
+          <div>
+            <div class="target-clicker" id="targetClicker" onclick="handleTargetClick(event)">
+              <div class="crosshair-h"></div>
+              <div class="crosshair-v"></div>
+              <div class="target-ring r1"></div>
+              <div class="target-ring r2"></div>
+              <div class="target-ring r3"></div>
+              <div class="impact-dot" id="impactDot" style="top: 70%; left: 70%;"></div>
+            </div>
+            <div style="text-align: center; font-size: 0.75rem; color: var(--text-muted); margin-top: 8px;">
+              ▲ 點擊圓靶任意位置試試看
+            </div>
+          </div>
+
+          <div>
+            <div class="sight-advice-result">
+              <h4 id="adviceTitle">🎯 診斷建議：彈著群偏向【右下方】</h4>
+              <p id="adviceBody">
+                彈著中心偏移：水平 +4.2 cm / 垂直 -3.8 cm<br><br>
+                👉 <strong>【風偏旋鈕 Windage】</strong>：請向 <strong>【左 (LEFT)】</strong> 轉動約 <strong>4 格 (Clicks)</strong>。<br>
+                👉 <strong>【高低旋鈕 Elevation】</strong>：請向 <strong>【上 (UP)】</strong> 轉動約 <strong>4 格 (Clicks)</strong>。<br><br>
+                <em>教練提醒：彈著偏右下常因食指急扣（Jerking）導致槍口下壓，調整瞄具前請確認扣扳機時槍口是否晃動！</em>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: QR Share to Mobile -->
+    <section class="section-wrap" id="sec-qr-share">
+      <div class="section-header">
+        <span class="section-icon">📲</span>
+        <h2 class="section-title">兩步將成績單存進手機相簿</h2>
+      </div>
+
+      <div class="step-grid">
+        <div class="step-card">
+          <div style="font-size: 2rem; margin-bottom: 8px;">1️⃣</div>
+          <h3>點擊「掃碼傳送 QR」</h3>
+          <p>
+            在專業版結算畫面點擊綠色 <strong>【📡 掃碼傳送 QR】</strong>，平板螢幕會秀出專屬的下載 QR Code。
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div style="font-size: 2rem; margin-bottom: 8px;">2️⃣</div>
+          <h3>拿起手機相機掃描</h3>
+          <p>
+            直接用手機相機（或 LINE 掃條碼）對準平板掃描，瀏覽器秒開專屬頁面，點選 <strong>【💾 儲存高解析圖片】</strong> 或 <strong>【📄 下載正式 PDF】</strong> 即可永久留存！
+          </p>
+        </div>
+      </div>
+
+      <div style="background: rgba(56, 189, 248, 0.08); border-left: 4px solid var(--primary); padding: 1rem 1.25rem; border-radius: 0 8px 8px 0; font-size: 0.9rem; color: var(--text-sub);">
+        💡 <strong>貼心小提醒</strong>：在室內靶場時，手機請記得連接與平板相同的場地 Wi-Fi（例如 <code>IronRange</code>）喔！如果是戶外無網路環境，平板也支援直接開熱點讓手機直連下載！
+      </div>
+    </section>
+
+    <!-- Section 6: FAQ -->
+    <section class="section-wrap" id="sec-faq">
+      <div class="section-header">
+        <span class="section-icon">❓</span>
+        <h2 class="section-title">常見新手問題與解答 (FAQ)</h2>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q1：開了槍，但靶機好像沒有反應？</div>
+        <div class="faq-a">
+          1. 請確認子彈確實擊中金屬靶面。<br>
+          2. 查看平板左上角是否顯示「已連線」。若顯示斷線，點擊一下「連線」按鈕通常 1 秒內會自動連上。<br>
+          3. 若靶面燈光完全未亮，請現場服務人員檢查靶機電源插頭。
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2：手機掃了 QR Code，但瀏覽器打不開下載頁面？</div>
+        <div class="faq-a">
+          最常見的原因是手機只開著 4G/5G 行動網路，沒有連接靶場的 Wi-Fi！請把手機 Wi-Fi 打開，連上跟平板相同的場地 Wi-Fi 後再掃一次就可以囉！
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3：我想看上一局打得怎麼樣，在哪裡看？</div>
+        <div class="faq-a">
+          點擊主畫面下方的 <strong>【玩家歷程】</strong>，就可以查閱今天所有的射擊紀錄。點進去隨時都能再次查看彈著熱圖與戰術分析！
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4：目標太小或速度太快打不到，可以調整嗎？</div>
+        <div class="faq-a">
+          可以的！在主畫面點擊 <strong>【⚙️ 設置】</strong>，可以自由更換目標顏色、將目標改為較大的 <code>2x2</code> 或 <code>3x3</code>，以及把目標停留時間調長，循序漸進練習出槍！
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>IRON-T1 Pro 智慧電子靶道系統・射手專屬操作指南</p>
+    <p style="margin-top: 4px; font-size: 0.78rem;">Designed for IPSC, IDPA & Tactical Shooting Enthusiasts © 2026</p>
+  </footer>
+
+  <!-- Script for Interactive Modes & Sight Calculator -->
+  <script>
+    const gameData = {
+      1: {
+        title: "🎯 歸零射擊 (Zero Shot)",
+        tag: "準星校正・密集度檢驗",
+        desc: "中央 4 格基準點恆亮，連續命中同一格時燈光會自動變色（綠 ➔ 黃 ➔ 藍 ➔ 紫），一眼看出每一發的先後順序！",
+        tips: [
+          "不比開槍快慢，核心在於彈著點是否密集集中在同一區域！",
+          "食指平穩扣扳機，避免急扣猛扣造成槍口瞬間下垂。",
+          "打完後系統會自動為您畫出彈著熱圖，並直接告訴您瞄準鏡要往哪邊轉幾格！"
+        ],
+        targetGroup: "適合對象：換新槍、校正紅點鏡/機械瞄具、檢視扣扳機手抖不抖。"
+      },
+      2: {
+        title: "⚡ 追蹤射擊 (Target Tracer)",
+        tag: "動態索敵・眼到槍到",
+        desc: "單一方塊隨機在靶面上跳動，擊中（或時間到）立即跳轉至下一個新目標。",
+        tips: [
+          "訓練「眼睛先到位，槍口再跟上」的轉移節奏。",
+          "大幅度跨區移動時，先求穩穩命中第一發，再拉高轉移速度。",
+          "連續命中 (Combo) 分數會翻倍！但脫靶亂開空槍會扣除懲罰分。"
+        ],
+        targetGroup: "適合對象：想練習快速鎖定目標、動態轉換瞄準的射手。"
+      },
+      3: {
+        title: "🧱 方塊殺手 (Block Killer)",
+        tag: "多目標清靶・最短路徑",
+        desc: "靶面同時亮起多個目標方塊，您必須在最短時間內將它們全部消滅！",
+        tips: [
+          "開槍前 0.5 秒先規劃最短掃射路徑（如由左至右或由外而內包抄）。",
+          "減少槍口來回大幅折返擺動，維持平順的出槍節奏。",
+          "全數清空的時間越短，系統給予的完賽時間獎勵加分越高！"
+        ],
+        targetGroup: "適合對象：喜歡極速清靶、挑戰最短掃靶路徑的玩家。"
+      },
+      4: {
+        title: "⏱️ 限時方塊 (Block Timer)",
+        tag: "極限耐力・高壓節奏",
+        desc: "在固定倒數時間（如 30 秒或 60 秒）內，方塊打掉後不斷重生，挑戰時間內能擊中多少發！",
+        tips: [
+          "建立像節拍器一樣規律的出槍節奏，不要因為倒數聲而慌亂。",
+          "最後 5 秒切忌盲射亂掃，脫靶會大量倒扣分數，準確度至上！"
+        ],
+        targetGroup: "適合對象：想在心跳加速與時間壓力下鍛鍊沉著出槍的進階射手。"
+      },
+      5: {
+        title: "⚔️ 雙人競賽 (Double Race)",
+        tag: "雙人對決・零失誤爭霸",
+        desc: "雙人各持專屬顏色，初始各有 200 分基準分，比拚誰先清空自己的目標區！",
+        tips: [
+          "不受隔壁對手的槍聲干擾，專注命中自己的目標色格。",
+          "打偏脫靶會直接扣分！一發穩定命中勝過急躁連開三發空槍。"
+        ],
+        targetGroup: "適合對象：朋友、槍友、情侶同場比拚速度與抗壓性。"
+      }
+    };
+
+    function switchGameMode(id) {
+      document.querySelectorAll(".game-tab-btn").forEach((btn, idx) => {
+        if (idx === id - 1) btn.classList.add("active");
+        else btn.classList.remove("active");
+      });
+
+      const g = gameData[id];
+      const card = document.getElementById("gameDetailCard");
+      card.innerHTML = `
+        <div class="game-detail-top">
+          <div class="game-title-wrap">
+            <h3>${g.title}</h3>
+            <p style="font-size: 0.9rem; color: var(--text-sub); margin-top: 4px;">${g.desc}</p>
+          </div>
+          <span class="game-tag">${g.tag}</span>
+        </div>
+        <div class="game-content-grid">
+          <div class="game-info-block">
+            <h4>🎯 射擊關鍵技巧</h4>
+            <ul>
+              ${g.tips.map(t => `<li>${t}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="game-info-block">
+            <h4>💡 適合誰來玩？</h4>
+            <p style="font-size: 0.9rem; color: var(--text-sub); line-height: 1.6;">${g.targetGroup}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // Sight Tool Click Handler
+    function handleTargetClick(e) {
+      const clicker = document.getElementById("targetClicker");
+      const rect = clicker.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const dot = document.getElementById("impactDot");
+      dot.style.left = `${x}px`;
+      dot.style.top = `${y}px`;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const dx = (x - centerX) / (rect.width / 2) * 5; // -5 to +5 cm
+      const dy = -(y - centerY) / (rect.height / 2) * 5; // -5 to +5 cm (up is positive)
+
+      let title = "🎯 診斷建議：";
+      let windageAdvice = "";
+      let elevationAdvice = "";
+      let tips = "";
+
+      if (Math.hypot(dx, dy) < 0.8) {
+        title = "🎯 診斷建議：【正中靶心！準星極佳】";
+        document.getElementById("adviceTitle").innerText = title;
+        document.getElementById("adviceBody").innerHTML = `
+          彈著點與中心完全吻合！準星與瞄具調校非常精準，請保持當前瞄準線與平穩擊發動作！
+        `;
+        return;
+      }
+
+      if (dx > 0.5) {
+        windageAdvice = `👉 <strong>【風偏旋鈕 Windage】</strong>：請向 <strong>【左 (LEFT)】</strong> 轉動約 <strong>${Math.round(dx * 1.8)} 格 (Clicks)</strong>。`;
+      } else if (dx < -0.5) {
+        windageAdvice = `👉 <strong>【風偏旋鈕 Windage】</strong>：請向 <strong>【右 (RIGHT)】</strong> 轉動約 <strong>${Math.round(Math.abs(dx) * 1.8)} 格 (Clicks)</strong>。`;
+      } else {
+        windageAdvice = `👉 <strong>【風偏旋鈕 Windage】</strong>：水平方向已非常置中，無須調整。`;
+      }
+
+      if (dy > 0.5) {
+        elevationAdvice = `👉 <strong>【高低旋鈕 Elevation】</strong>：請向 <strong>【下 (DOWN)】</strong> 轉動約 <strong>${Math.round(dy * 1.8)} 格 (Clicks)</strong>。`;
+      } else if (dy < -0.5) {
+        elevationAdvice = `👉 <strong>【高低旋鈕 Elevation】</strong>：請向 <strong>【上 (UP)】</strong> 轉動約 <strong>${Math.round(Math.abs(dy) * 1.8)} 格 (Clicks)</strong>。`;
+      } else {
+        elevationAdvice = `👉 <strong>【高低旋鈕 Elevation】</strong>：垂直高低已非常置中，無須調整。`;
+      }
+
+      if (dy < -0.8 && dx > 0.5) {
+        tips = "教練提醒：彈著偏右下常因食指急扣（猛力向下扯動扳機）引起，調整前建議先確認扣扳機動作是否平穩！";
+      } else if (dy < -0.8 && dx < -0.5) {
+        tips = "教練提醒：左下方彈著常伴隨手腕預期後座力的下壓動作，扣扳機時手腕請放鬆保持自然！";
+      } else {
+        tips = "調整完畢後，建議再打 5 發歸零射擊驗證彈著是否向中心靠攏。";
+      }
+
+      const dirX = dx > 0 ? "右" : "左";
+      const dirY = dy > 0 ? "上" : "下";
+      document.getElementById("adviceTitle").innerText = `🎯 診斷建議：彈著群偏向【${dirX}${dirY}方】`;
+      document.getElementById("adviceBody").innerHTML = `
+        彈著中心偏移：水平 ${dx > 0 ? '+' : ''}${dx.toFixed(1)} cm / 垂直 ${dy > 0 ? '+' : ''}${dy.toFixed(1)} cm<br><br>
+        ${windageAdvice}<br>
+        ${elevationAdvice}<br><br>
+        <em>${tips}</em>
+      `;
+    }
+
+    // Init
+    window.addEventListener("DOMContentLoaded", () => {
+      switchGameMode(1);
+    });
+  </script>
+</body>
+</html>

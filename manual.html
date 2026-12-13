@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON-T1 Pro 專業版 APP 操作與技術全手冊 (V2.56 PRO)</title>
+  <style>
+    :root {
+      --bg-main: #0b0f17;
+      --bg-card: #131b2a;
+      --bg-card-subtle: #1c273c;
+      --bg-header: #37474f;
+      --border-color: #27374d;
+      --border-highlight: #3b82f6;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent-gold: #f59e0b;
+      --accent-green: #10b981;
+      --accent-red: #ef4444;
+      --accent-purple: #a855f7;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* Top Global Header */
+    .top-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--bg-header);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo-icon {
+      width: 38px;
+      height: 38px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: #1e293b;
+      box-shadow: 0 0 12px rgba(255,255,255,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-logo-icon:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 16px rgba(56,189,248,0.8);
+    }
+
+    .brand-title-wrap h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge-pro {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #000;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 2px 6px rgba(245,158,11,0.4);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-action {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid var(--border-color);
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-action:hover {
+      background: #334155;
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .btn-action.btn-primary {
+      background: var(--primary-dark);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-action.btn-primary:hover {
+      background: var(--primary);
+      color: #0b0f17;
+      box-shadow: 0 0 12px rgba(56,189,248,0.5);
+    }
+
+    /* Layout Wrapper */
+    .app-container {
+      display: flex;
+      max-width: 1540px;
+      margin: 0 auto;
+      min-height: calc(100vh - 70px);
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: 290px;
+      background: #0f1624;
+      border-right: 1px solid var(--border-color);
+      padding: 1.5rem 1rem;
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar-search {
+      margin-bottom: 1.25rem;
+    }
+
+    .sidebar-search input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 8px 12px;
+      color: var(--text-main);
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sidebar-search input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 8px rgba(56,189,248,0.3);
+    }
+
+    .nav-list {
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-link {
+      display: block;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      transition: all 0.2s;
+      border-left: 3px solid transparent;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: #ffffff;
+      background: var(--bg-card-subtle);
+      border-left-color: var(--primary);
+    }
+
+    .nav-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin: 1.25rem 0 0.5rem 8px;
+    }
+
+    /* Main Content Area */
+    .content-area {
+      flex: 1;
+      padding: 2.5rem 3rem;
+      max-width: 1250px;
+      overflow-x: hidden;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 80px;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ffffff;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 1.5rem;
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 2rem 0 1rem 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h4 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      margin: 1.25rem 0 0.5rem 0;
+    }
+
+    p {
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+      font-size: 0.98rem;
+    }
+
+    /* Cards & Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      position: relative;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: #1e293b;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    /* Tables */
+    .table-container {
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      background: var(--bg-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    th {
+      background: #1a2538;
+      color: #94a3b8;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 0.78rem;
+    }
+
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+      color: #e2e8f0;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(56, 189, 248, 0.04);
+    }
+
+    /* Badges & Highlights */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      font-family: var(--font-mono);
+    }
+    .pill-cyan { background: rgba(56,189,248,0.15); color: #38bdf8; border: 1px solid #38bdf8; }
+    .pill-green { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid #10b981; }
+    .pill-amber { background: rgba(245,158,11,0.15); color: #f59e0b; border: 1px solid #f59e0b; }
+    .pill-red { background: rgba(239,68,68,0.15); color: #ef4444; border: 1px solid #ef4444; }
+
+    /* Callout Alert */
+    .alert-box {
+      border-left: 4px solid var(--primary);
+      background: rgba(56,189,248,0.08);
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .alert-box.alert-warning {
+      border-left-color: var(--accent-gold);
+      background: rgba(245,158,11,0.08);
+    }
+    .alert-box.alert-success {
+      border-left-color: var(--accent-green);
+      background: rgba(16,185,129,0.08);
+    }
+    .alert-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Interactive Heatmap Playground */
+    .interactive-playground {
+      background: #0d131f;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .playground-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1rem;
+    }
+
+    .playground-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .preset-btn-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-preset {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+      color: #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-preset:hover, .btn-preset.active {
+      background: var(--primary-dark);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .playground-body {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .playground-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 10x10 Heatmap Grid */
+    .grid-container {
+      background: #090d14;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 10px;
+      display: inline-block;
+      box-shadow: 0 0 25px rgba(0,0,0,0.7);
+      position: relative;
+    }
+
+    .grid-10x10 {
+      display: grid;
+      grid-template-columns: repeat(10, 32px);
+      grid-template-rows: repeat(10, 32px);
+      gap: 3px;
+    }
+
+    .grid-cell {
+      background: #151d2c;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
+      transition: all 0.3s;
+      position: relative;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .grid-cell:hover {
+      outline: 2px solid var(--primary);
+      z-index: 10;
+    }
+
+    /* Bullseye center cells (4,4), (4,5), (5,4), (5,5) */
+    .grid-cell.bullseye {
+      border: 1px dashed rgba(245, 158, 11, 0.6);
+      background: rgba(245, 158, 11, 0.05);
+    }
+
+    .grid-cell.hit-1 {
+      background: #0284c7;
+      color: #ffffff;
+      box-shadow: 0 0 8px rgba(2, 132, 199, 0.6);
+    }
+    .grid-cell.hit-2 {
+      background: #10b981;
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    }
+    .grid-cell.hit-3 {
+      background: #f59e0b;
+      color: #000000;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.8);
+    }
+    .grid-cell.hit-4plus {
+      background: #ef4444;
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(239, 68, 68, 0.9);
+      animation: pulseGlow 1.5s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 10px rgba(239, 68, 68, 0.6); }
+      to { box-shadow: 0 0 18px rgba(239, 68, 68, 1); }
+    }
+
+    /* Diagnostics Panel */
+    .diagnostics-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .diag-metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .diag-stat-card {
+      background: #162032;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .diag-stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .diag-stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      font-family: var(--font-mono);
+    }
+
+    .advice-box {
+      background: #1a2333;
+      border-left: 4px solid var(--accent-gold);
+      border-radius: 0 8px 8px 0;
+      padding: 1.25rem;
+    }
+
+    .advice-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .advice-text {
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+
+    /* 10-Tap Switcher Demo */
+    .tap-demo-box {
+      background: #111827;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      margin: 1.5rem 0;
+    }
+
+    .interactive-logo-btn {
+      width: 72px;
+      height: 72px;
+      background: #ffffff;
+      border-radius: 50%;
+      margin: 0 auto 1rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+
+    .interactive-logo-btn:active {
+      transform: scale(0.9);
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.8);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      background: #090d14;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: var(--text-dim);
+      font-size: 0.85rem;
+    }
+
+    /* Print Optimizations */
+    @media print {
+      .top-navbar, .sidebar, .interactive-playground, .btn-action, .tap-demo-box {
+        display: none !important;
+      }
+      .app-container {
+        display: block !important;
+      }
+      .content-area {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .card, table, th, td {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #cbd5e1 !important;
+      }
+      h2, h3, h4 {
+        color: #0f172a !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Bar -->
+  <header class="top-navbar">
+    <div class="brand-group" id="headerLogoTrigger" title="在真實平板上：1.8秒內連按10次可切換專業版/娛樂版">
+      <div class="brand-logo-icon">🎯</div>
+      <div class="brand-title-wrap">
+        <h1>IRON-T1 Pro <span class="badge-pro" id="headerEditionBadge">PRO</span></h1>
+        <div class="brand-sub">軍警戰術射擊與彈道分析系統全手冊 (V2.56)</div>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-action" onclick="window.print()">🖨️ 列印/轉存 PDF</button>
+      <a class="btn-action btn-primary" href="#sec-heatmap">🎯 彈著熱圖體驗</a>
+    </div>
+  </header>
+
+  <!-- Container -->
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar">
+      <div class="sidebar-search">
+        <input type="text" id="manualSearchInput" placeholder="🔍 快速搜尋指南章節..." onkeyup="filterManualSections()">
+      </div>
+
+      <ul class="nav-list" id="navMenuList">
+        <li class="nav-section-title">系統架構與解鎖</li>
+        <li class="nav-item"><a class="nav-link" href="#sec-overview">一、系統定位與雙版本架構</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-unlock">二、專業版 10 連擊解鎖</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-hardware">三、硬體通訊拓撲與守護</a></li>
+
+        <li class="nav-section-title">訓練模式與戰術指南</li>
+        <li class="nav-item"><a class="nav-link" href="#sec-games">四、五大射擊訓練模式深度解說</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-heatmap">五、歸零射擊彈著熱圖分析</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-tactical">六、戰術射擊分析報告與評級</a></li>
+
+        <li class="nav-section-title">高階運算與數據傳輸</li>
+        <li class="nav-item"><a class="nav-link" href="#sec-scoring">七、雙軌精密計分引擎</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-qrshare">八、雙模 QR 傳輸與離線熱點</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-params">九、靶機參數 (F2~F10) 與 RAM 防護</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sec-faq">十、常見問題與故障排除</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="content-area">
+
+      <!-- Section 1: Overview -->
+      <section id="sec-overview">
+        <h2>一、系統定位與雙版本架構</h2>
+        <p>
+          <strong>IRON-T1 Pro</strong> 是一套專為國際實用射擊（IPSC/IDPA）、軍警特戰部隊戰術射擊、專業射擊靶場駐場教練及射擊運動愛好者開發的極致高精度感應電子靶道系統。
+        </p>
+        <p>
+          在主控端 Android 平板上，系統採用創新的<strong>「雙軌版本架構（Dual-Track Architecture）」</strong>，滿足「大眾休閒娛樂」與「專業選手訓練」兩種截然不同的情境需求：
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>比較面向</th>
+                <th>娛樂版／個人版 (Personal / Flag = 0)</th>
+                <th>專業版 (PRO Edition / Flag = 1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>目標受眾</strong></td>
+                <td>一般體驗射擊、家庭娛樂、初階入門玩家</td>
+                <td>射擊運動選手、軍警戰術教官、槍隊培訓、射擊場會員</td>
+              </tr>
+              <tr>
+                <td><strong>主介面色彩</strong></td>
+                <td>簡潔明亮白底導航列，標籤標記「Personal」</td>
+                <td>戰術深灰藍導航列 (<span class="pill pill-cyan">#37474F</span>)，標籤標記「PRO」</td>
+              </tr>
+              <tr>
+                <td><strong>操作導向</strong></td>
+                <td>防誤觸簡化導向，點選即開局，隱藏複雜參數</td>
+                <td>完整開啟彈著熱圖、戰術分析報告、QR 傳送與進階配置</td>
+              </tr>
+              <tr>
+                <td><strong>彈著熱圖分析</strong></td>
+                <td>❌ 隱藏（僅簡易顯示總命中數）</td>
+                <td>✅ <strong>10x10 徑向熱力圖、MPI 彈著中心、RMS 散佈圓、MOA 換算</strong></td>
+              </tr>
+              <tr>
+                <td><strong>戰術評估報告</strong></td>
+                <td>❌ 隱藏</td>
+                <td>✅ <strong>出槍間隔 (Split)、四象限索敵、Combo 連擊曲線、教練評語</strong></td>
+              </tr>
+              <tr>
+                <td><strong>瞄具歸零診斷</strong></td>
+                <td>❌ 隱藏</td>
+                <td>✅ <strong>高低/風偏 (Elevation/Windage) 點數自動建議與旋鈕 Click 換算</strong></td>
+              </tr>
+              <tr>
+                <td><strong>報告匯出與傳輸</strong></td>
+                <td>❌ 隱藏</td>
+                <td>✅ <strong>A4 PDF 報告、高解析度 PNG、雙模 QR 碼、藍牙傳輸</strong></td>
+              </tr>
+              <tr>
+                <td><strong>計分上限機制</strong></td>
+                <td>實體靶板基礎分 (-50 ~ 199)</td>
+                <td><strong>雙軌精密計分（無上限浮點加權精密分值）</strong></td>
+              </tr>
+              <tr>
+                <td><strong>靶機參數配置</strong></td>
+                <td>唯讀防護模式</td>
+                <td><strong>F2~F10 自由調控，支援即時套用至 Mega RAM（零磨損）</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 2: 10-Tap Unlock -->
+      <section id="sec-unlock">
+        <h2>二、專業版 (PRO) 隱藏解鎖與外觀識別</h2>
+        <p>
+          為了避免商用營業現場的休閒玩家誤入繁雜的專業調校介面，系統內建了專屬的<strong>「隱藏式 10 連擊手勢驗證機制」</strong>。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📱 隱藏式 10 連擊解鎖操作</span>
+              <span class="card-badge">解鎖手法</span>
+            </div>
+            <ol style="margin-left: 1.25rem; color: #cbd5e1; font-size: 0.92rem; line-height: 1.8;">
+              <li>開啟平板上的 IRON-T1 主程式，進入主畫面。</li>
+              <li>找到頂部 Header 正中央的 <strong>IRON TARGET 圓形品牌 Logo</strong>。</li>
+              <li><strong>在 1.8 秒內連續快速點擊 Logo 10 次</strong>。</li>
+              <li>系統隨即彈出「<strong>選擇執行版本 (Select Edition Mode)</strong>」授權對話框。</li>
+              <li>點選 <strong>`[ 1 ] 專業版 (Pro)`</strong>，系統將即時重繪介面並載入所有高階分析模組！</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🔍 專業版 (PRO) 專屬特徵</span>
+              <span class="card-badge">外觀識別</span>
+            </div>
+            <ul style="margin-left: 1.25rem; color: #cbd5e1; font-size: 0.92rem; line-height: 1.8;">
+              <li><strong>深灰藍頂欄</strong>：頂部導航列由白底切換為沉穩的戰術深灰藍 (RGB 55, 71, 79)。</li>
+              <li><strong>純白發光 Logo</strong>：品牌 Logo 自動套用白光反色濾鏡。</li>
+              <li><strong>版本標示</strong>：右上角版本號變更為粗體 <span class="badge-pro">PRO</span>（例如 `V2.56 PRO`）。</li>
+              <li><strong>結算快捷列</strong>：歸零射擊時出現綠色「🎯 立即結算彈著熱圖」按鈕。</li>
+              <li><strong>設置頁開啟傳送配置</strong>：設置頁底部解鎖「報告 QR 傳送模式」按鈕。</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Tap Simulator -->
+        <div class="tap-demo-box">
+          <h4 style="margin-bottom: 8px;">🎮 互動模擬器：體驗 10 連擊解鎖</h4>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
+            點擊下方 Logo 體驗在 1.8 秒內快速連續點擊 10 次切換專業版的感覺：
+          </p>
+          <div class="interactive-logo-btn" id="interactiveLogoBtn" onclick="handleSimulatedTap()">🎯</div>
+          <div style="font-family: var(--font-mono); font-size: 0.9rem;" id="tapCounterText">點擊計數：0 / 10</div>
+          <div id="tapResultText" style="margin-top: 8px; font-weight: 700; color: var(--accent-green); height: 24px;"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Hardware & Topology -->
+      <section id="sec-hardware">
+        <h2>三、硬體架構與通訊拓撲</h2>
+        <p>
+          IRON-T1 Pro 採用高抗干擾的工業級硬體通訊架構，確保在高速連續射擊下毫秒不漏：
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-title">🎯 10x10 LED 實體矩陣靶機</div>
+            <p style="font-size: 0.88rem; color: #94a3b8; margin: 8px 0;">
+              主控搭載 Arduino MEGA 2560（最新韌體 V3.07.3）。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>非阻塞爆炸引擎 (V3.07.1+)</strong>：支援 3 處方塊同時爆炸，連發完全不卡頓。</li>
+              <li><strong>四色輪詢機制 (V3.07.3)</strong>：同一座標受擊依序切換「綠 ➔ 黃 ➔ 藍 ➔ 紫」，彈著順序一目了然。</li>
+              <li><strong>RS-422 工業級差分匯流排</strong>：抗雜訊能力遠勝傳統 RS-232 / TTL。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">📡 工業級 WA-485B Wi-Fi 模組</div>
+            <p style="font-size: 0.88rem; color: #94a3b8; margin: 8px 0;">
+              專屬 RS-422 轉 Wi-Fi 橋接單元。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>雙連線容錯 (`server_conns=2`)</strong>：單台靶機可同時承載 2 條 TCP，換平板連線免等待。</li>
+              <li><strong>Station IP 快取直連</strong>：秒速鎖定場地路由器配發之固定 IP (.201~.210)。</li>
+              <li><strong>20 字元 SSID 溢位修復</strong>：通訊協定經深度加固，無丟包與緩衝區溢位風險。</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="card-title">🛡️ Android 平板守護系統</div>
+            <p style="font-size: 0.88rem; color: #94a3b8; margin: 8px 0;">
+              IronConnectionService 底層高規格守護。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>WifiLock 全速運作</strong>：強制保持高效能 Wi-Fi 傳輸模式，背景不降頻。</li>
+              <li><strong>Partial WakeLock</strong>：防止平板休眠時斷開 TCP Socket。</li>
+              <li><strong>三階 Gate 隔離</strong>：杜絕 CRC 錯誤碰撞，確保指令與色盤絕對同步。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Game Modes & Long-Press Guide -->
+      <section id="sec-games">
+        <h2>四、五大射擊訓練模式深度解說</h2>
+        <div class="alert-box alert-success">
+          <div class="alert-title">💡 戰術新功能：長按按鈕呼出訓練指南</div>
+          在主畫面中<strong>長按任意遊戲按鈕</strong>，系統即會跳出該模式的「戰術指南對話框（Game Guide）」，內含模式說明、射擊技巧與計分要領！
+        </div>
+
+        <div class="card-grid">
+          <!-- Game 1 -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🎯 歸零射擊 (Zero Shot)</span>
+              <span class="pill pill-cyan">F11 指令</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>模式定位：</strong>準星歸零校正與彈著密集度 (Grouping) 測試。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>靶面呈現：</strong>中央 4 格基準點常亮發光。</li>
+              <li><strong>四色受擊：</strong>同一格連續命中自動以「綠、黃、藍、紫」循環標示先後發數。</li>
+              <li><strong>射擊要領：</strong>維持固定瞄準基準點與呼吸節奏，平穩扣板機，追求緊密彈著群。</li>
+              <li><strong>結算輸出：</strong>自動產出 A4 規格彈著熱圖、MPI 座標與瞄具校正建議。</li>
+            </ul>
+          </div>
+
+          <!-- Game 2 -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⚡ 追蹤射擊 (Target Tracer)</span>
+              <span class="pill pill-green">F12 指令</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>模式定位：</strong>動態視覺索敵與快速轉換瞄準。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>靶面呈現：</strong>單一目標隨機亮起，擊中或超時後立即跳轉下個目標。</li>
+              <li><strong>射擊要領：</strong>訓練「眼到槍到」，視線先捕捉新目標，槍口再迅速推移到位。</li>
+              <li><strong>計分加成：</strong>反應時間越短得分越高，連續命中累積 Combo 乘數加成。</li>
+              <li><strong>結算輸出：</strong>產出戰術分析報告與出槍間隔趨勢曲線。</li>
+            </ul>
+          </div>
+
+          <!-- Game 3 -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🧱 方塊殺手 (Block Killer)</span>
+              <span class="pill pill-amber">F13 指令</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>模式定位：</strong>多目標清靶路徑規劃與高速消滅。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>靶面呈現：</strong>同時亮起多個方塊，限時內全數殲滅。</li>
+              <li><strong>射擊要領：</strong>開火前 0.5 秒規劃最短掃射動線，減少槍口來回折返。</li>
+              <li><strong>計分加成：</strong>越快全清獲得越高完賽配速獎勵（每秒額外 25 分）。</li>
+              <li><strong>多重爆炸：</strong>支援高射速多點同時受擊感應。</li>
+            </ul>
+          </div>
+
+          <!-- Game 4 -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⏱️ 限時方塊 (Block Timer)</span>
+              <span class="pill pill-red">F14 指令</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>模式定位：</strong>極限推進節奏與抗壓耐力挑戰。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>靶面呈現：</strong>固定倒數計時（20~110s），目標持續消滅與再生。</li>
+              <li><strong>射擊要領：</strong>建立穩定推進節奏，倒數最後階段切忌閉眼盲射。</li>
+              <li><strong>脫靶扣分：</strong>脫靶將被扣除懲罰分，兼顧高頻率與高命中率方為高手。</li>
+            </ul>
+          </div>
+
+          <!-- Game 5 -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⚔️ 雙人競賽 (Double Race)</span>
+              <span class="pill pill-purple">F15 指令</span>
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">
+              <strong>模式定位：</strong>雙人同場對決・精準零失誤爭霸。
+            </p>
+            <ul style="margin-left: 1.25rem; font-size: 0.85rem; color: #cbd5e1; line-height: 1.6;">
+              <li><strong>靶面呈現：</strong>兩位選手各自擁有代表色陣列，起始 200 分基準。</li>
+              <li><strong>射擊要領：</strong>在對手槍聲節奏干擾下保持冷靜，專注命中己方目標格。</li>
+              <li><strong>嚴格扣分：</strong>脫靶直接倒扣分數，零失誤高命中率為獲勝關鍵。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Zero Shot Heatmap Interactive Demo -->
+      <section id="sec-heatmap">
+        <h2>五、歸零射擊彈著熱圖分析 (Ballistic Heatmap)</h2>
+        <p>
+          專業版最強大的核心功能之一，是將單調的開槍次數轉化為<strong>符合現代彈道學的 10x10 高解析度熱力分佈圖</strong>與具體的<strong>瞄具修正指引</strong>。
+        </p>
+
+        <!-- Interactive Heatmap Component -->
+        <div class="interactive-playground">
+          <div class="playground-header">
+            <div class="playground-title">🎯 10x10 彈著熱圖與瞄具診斷即時預覽器</div>
+            <div class="preset-btn-group">
+              <button class="btn-preset active" onclick="loadHeatmapPreset('center')">標靶靶心極限密集</button>
+              <button class="btn-preset" onclick="loadHeatmapPreset('rightBottom')">右下急扣偏移 (扣板機偏角)</button>
+              <button class="btn-preset" onclick="loadHeatmapPreset('scattered')">散亂分佈 (需加強穩定度)</button>
+            </div>
+          </div>
+
+          <div class="playground-body">
+            <!-- Left: 10x10 Grid -->
+            <div>
+              <div class="grid-container">
+                <div class="grid-10x10" id="interactiveHeatGrid">
+                  <!-- Generated by JS -->
+                </div>
+              </div>
+              <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 8px; text-align: center;">
+                ▲ 點擊任一方格可手動追加彈著點進行測試
+              </div>
+            </div>
+
+            <!-- Right: Diagnostics -->
+            <div class="diagnostics-panel">
+              <div class="diag-metric-grid">
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">有效擊發數</div>
+                  <div class="diag-stat-value" id="dispTotalShots">20</div>
+                </div>
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">靶心命中率</div>
+                  <div class="diag-stat-value" id="dispHitRate" style="color: var(--accent-green);">95.0%</div>
+                </div>
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">彈著中心 (MPI)</div>
+                  <div class="diag-stat-value" id="dispMpi" style="font-size: 1rem; color: var(--primary);">(4.5, 4.5)</div>
+                </div>
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">極限散佈 (CTC)</div>
+                  <div class="diag-stat-value" id="dispCtc">2.8 cm</div>
+                </div>
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">均方根半徑 (RMS)</div>
+                  <div class="diag-stat-value" id="dispRms">0.95 cm</div>
+                </div>
+                <div class="diag-stat-card">
+                  <div class="diag-stat-label">等效 MOA (10m)</div>
+                  <div class="diag-stat-value" id="dispMoa">9.6 MOA</div>
+                </div>
+              </div>
+
+              <!-- Sight Advice Box -->
+              <div class="advice-box">
+                <div class="advice-title">
+                  <span>🛠️</span> 瞄具校正自動診斷建議 (Sight Adjustment Advice)
+                </div>
+                <div class="advice-text" id="dispSightAdvice">
+                  準星與彈著點完美吻合！無須大幅調整瞄具，請繼續保持目前穩定的呼吸節奏與擊發動能。
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 8px; margin-top: 4px;">
+                <button class="btn-action btn-primary" onclick="alert('在平板上點擊即可在 0.5 秒內生成並下載正式 A4 PDF 報告！')">📄 模擬生成 A4 PDF 報告</button>
+                <button class="btn-action" onclick="alert('在平板上點擊即可生成 2x 超高解析度 PNG 圖片至相簿！')">💾 模擬儲存 PNG 圖片</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h3>5.1 彈著熱圖 6 大指標科學意義</h3>
+        <ul style="margin-left: 1.5rem; line-height: 1.8; color: #cbd5e1;">
+          <li><strong>平滑徑向熱力漸層 (Smooth Radial Thermal Glow)</strong>：雙層圖層渲染，高頻受擊點呈現亮紅與橘光，直覺可視化彈道分佈密度。</li>
+          <li><strong>金色靶心框架 (Gold Bullseye Frame)</strong>：標記 (4,4) 至 (5,5) 核心四格，幾何中心設有微米十字準星。</li>
+          <li><strong>平均彈著中心 (MPI, Mean Point of Impact)</strong>：計算出所有彈著點的質心座標 $(\bar{X}, \bar{Y})$，標繪青色向量偏移箭頭。</li>
+          <li><strong>極限散佈直徑 (CTC, Center-to-Center Extreme Spread)</strong>：整個彈著群中，相距最遠之兩發落點的中心距離（公分）。</li>
+          <li><strong>均方根散佈半徑 (RMS Grouping Radius)</strong>：描繪虛線散佈圓，標示 68% 彈著點的統計可信分佈邊界。</li>
+          <li><strong>角分估算 (Estimated MOA)</strong>：自動換算 5 公尺與 10 公尺下的標準射擊角分（Minute of Angle）。</li>
+        </ul>
+      </section>
+
+      <!-- Section 6: Tactical Report -->
+      <section id="sec-tactical">
+        <h2>六、戰術射擊分析報告與評級</h2>
+        <p>
+          在動態射擊模式（追蹤射擊、方塊殺手、限時方塊）結束後，專業版會產出完整的<strong>戰術射擊分析報告（Tactical Shot Report）</strong>。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🎖️ 戰術榮譽勳章評級體系</span>
+              <span class="card-badge">Rating</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #94a3b8;">
+              系統根據精密總分、平均反應耗時與命中率，自動核發專屬徽章：
+            </p>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px;">
+              <span class="pill pill-amber" style="font-size: 0.85rem;">SSS 極致神射手</span>
+              <span class="pill pill-cyan" style="font-size: 0.85rem;">SS 戰術大師</span>
+              <span class="pill pill-green" style="font-size: 0.85rem;">S 專家級</span>
+              <span class="pill" style="background: #334155; color: #fff;">A 優秀射手</span>
+              <span class="pill" style="background: #1e293b; color: #94a3b8;">B 合格</span>
+              <span class="pill pill-red">C 待加強</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📈 出槍節奏與連擊曲線圖</span>
+              <span class="card-badge">Rhythm Chart</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #cbd5e1;">
+              橫軸列出 1~40 發開槍次序，縱軸為每發間隔毫秒數。長條圖顏色標示擊發品質：
+              <br><span style="color: var(--accent-gold);">● 金黃色</span>：連擊高速發射（Combo 激活）
+              <br><span style="color: var(--accent-green);">● 翠綠色</span>：標準流暢反應
+              <br><span style="color: var(--primary);">● 青藍色</span>：正常擊中
+              <br><span style="color: var(--accent-red);">● 深赤紅</span>：脫靶懲罰或節奏斷裂
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🧭 四象限索敵獵殺分佈圖</span>
+              <span class="card-badge">4-Quadrant</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #cbd5e1;">
+              將靶板細分為 <strong>NW（西北）、NE（東北）、SW（西南）、SE（東南）</strong> 四大區域。獨立統計各象限的命中率與出槍平均耗時，診斷選手是否在跨身轉向時存在特定側盲點！
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Precision Scoring Engine -->
+      <section id="sec-scoring">
+        <h2>七、雙軌精密計分引擎 (Precision Scoring Engine)</h2>
+        <p>
+          傳統實體靶板受限於 7 段顯示器，單局分數僅能呈現 -50 ~ 199 分。  
+          <strong>IRON-T1 Pro 專業版導入雙軌架構</strong>：靶板維持標準硬體計分，Android 平板則在背景啟用 64 位元精密浮點運算，計算無上限的戰術精密總分。
+        </p>
+
+        <div class="alert-box alert-warning">
+          <div class="alert-title">📐 精密總分計算核心公式</div>
+          <div style="font-family: var(--font-mono); font-size: 0.95rem; margin-top: 6px; color: #ffffff;">
+            Total Precision Score = [(Base + Speed + Combo + Clear + Pace) - Penalty] × DiffMult × AccMult
+          </div>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>難度與加成因子</th>
+                <th>參數條件</th>
+                <th>加權倍率 / 算式</th>
+                <th>戰術導向</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>目標尺寸倍率</strong><br>(Size Multiplier)</td>
+                <td>
+                  1x1 (單格極限)<br>
+                  2x2 (中型方塊)<br>
+                  3x3 (標準方塊)
+                </td>
+                <td>
+                  <span class="pill pill-red">1.80x</span><br>
+                  <span class="pill pill-amber">1.35x</span><br>
+                  <span class="pill pill-cyan">1.00x</span>
+                </td>
+                <td>高精度瞄準回饋高額回報，鼓勵高手挑戰最小 1x1 目標</td>
+              </tr>
+              <tr>
+                <td><strong>出靶停留倍率</strong><br>(Stay Multiplier)</td>
+                <td>F4 參數 (0.5s ~ 5.0s)</td>
+                <td>
+                  1.0x ~ <span class="pill pill-red">1.50x</span><br>
+                  <em>(0.5 秒停留享有最高 1.5x 難度係數)</em>
+                </td>
+                <td>訓練極限瞬間反應速度與第一時間出槍</td>
+              </tr>
+              <tr>
+                <td><strong>連擊累加獎勵</strong><br>(Combo Bonus)</td>
+                <td>連續命中不中斷</td>
+                <td>每維持 1 連擊 +5 分累加</td>
+                <td>鼓勵專注度與長時高穩定控槍</td>
+              </tr>
+              <tr>
+                <td><strong>完賽配速獎勵</strong><br>(Clear / Pace Bonus)</td>
+                <td>提前消滅所有方塊</td>
+                <td>每提早 1 秒獎勵 25 分</td>
+                <td>方塊殺手專屬，激發競速與路徑規劃潛能</td>
+              </tr>
+              <tr>
+                <td><strong>高命中乘數</strong><br>(Accuracy Multiplier)</td>
+                <td>命中率 ≥ 90%</td>
+                <td>總分額外享有 <span class="pill pill-green">1.15x</span> 加成</td>
+                <td>嚴懲脫靶盲射，準度至上</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section 8: Dual-Mode QR Share -->
+      <section id="sec-qrshare">
+        <h2>八、雙模 QR 報告傳輸與離線熱點中繼</h2>
+        <p>
+          選手或學員射擊完畢後，<strong>完全不需要安裝任何 APP、不需要隨身碟、不需要外接網路線！</strong>只要用自己的手機開啟相機掃描平板螢幕，即可立即預覽熱圖並下載 PDF 報告。
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">🌐 模式一：場地 Wi-Fi 路由器模式 (預設首選)</span>
+              <span class="card-badge">一般靶場</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+              <strong>運作原理：</strong>平板與手機連線在同一場地 Wi-Fi 路由器下（例如靶場 Wi-Fi）。
+              <br><br>
+              <strong>操作步驟：</strong>
+              <br>1. 結算畫面點擊「📡 掃碼傳送 QR」。
+              <br>2. 平板顯示單一 QR Code。
+              <br>3. 手機相機直接掃描，秒速開啟專屬戰術下載頁面。
+              <br>4. 點擊「儲存圖片」或「下載 A4 PDF 報告」。
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📡 模式二：平板自建 AP 模式 (零外網/戶外必備)</span>
+              <span class="card-badge">地下室 / 戶外野戰</span>
+            </div>
+            <p style="font-size: 0.88rem; color: #cbd5e1; line-height: 1.6;">
+              <strong>運作原理：</strong>在完全無網際網路、無路由器的地下室或戶外靶場，平板透過 Android Local-Only Hotspot 自行架設獨立 Wi-Fi 熱點。
+              <br><br>
+              <strong>操作步驟：</strong>
+              <br>1. 進入設置頁切換為「📡 平板自建 AP 基地台模式」。
+              <br>2. 結算時平板同時顯示「Wi-Fi 配對碼」與「下載網址碼」。
+              <br>3. 手機掃第一個 QR 自動連上平板熱點，掃第二個 QR 即可離線高速下載！
+            </p>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <div class="alert-title">📶 藍牙傳送支援 (Bluetooth Share)</div>
+          若手機不便連線 Wi-Fi，點擊結算頁面「藍牙分享」按鈕，系統將呼叫 Android 原生分享面板，可直接透過藍牙發送 PDF 報告至 Android 或 Windows 裝置。
+        </div>
+      </section>
+
+      <!-- Section 9: F2-F10 & Memory Guard -->
+      <section id="sec-params">
+        <h2>九、靶機參數配置 (F2~F10) 與 EEPROM/RAM 安全防護</h2>
+        <p>
+          在主畫面點選「⚙️ 設置」即可進入參數調控頁。專業版具備工業級的參數調整安全機制：
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>參數代號</th>
+                <th>功能名稱</th>
+                <th>調整範圍</th>
+                <th>實際數值換算與作用說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="pill pill-cyan">F2</span></td>
+                <td><strong>目標顏色 (Target Color)</strong></td>
+                <td>色號 1 ~ 10</td>
+                <td>出靶時方塊發光顏色，對應 10 組自訂調色盤 RGB</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-green">F3</span></td>
+                <td><strong>命中顏色 (Hit Color)</strong></td>
+                <td>色號 1 ~ 10</td>
+                <td>方塊受擊瞬間閃爍之反饋顏色</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-amber">F4</span></td>
+                <td><strong>目標停留時間 (Stay Time)</strong></td>
+                <td>階數 0 ~ 9</td>
+                <td>$(F4 + 1) \times 0.5$ 秒，即 <strong>0.5 秒 至 5.0 秒</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-cyan">F5</span></td>
+                <td><strong>回合／目標數量 (Rounds)</strong></td>
+                <td>階數 0 ~ 9</td>
+                <td>$F5 + 5$ 回合，即 <strong>5 至 14 個目標</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-amber">F6</span></td>
+                <td><strong>遊戲總時間 (Duration)</strong></td>
+                <td>階數 0 ~ 9</td>
+                <td>$20 + F6 \times 10$ 秒，即 <strong>20 秒 至 110 秒</strong></td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-cyan">F7</span></td>
+                <td><strong>出靶冷卻間隔 (Interval)</strong></td>
+                <td>階數 0 ~ 9</td>
+                <td>消滅方塊後到下一方塊亮起的隨機冷卻間隔</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-cyan">F8</span></td>
+                <td><strong>音效模式 (Buzzer Sound)</strong></td>
+                <td>0 ~ 3</td>
+                <td>0=靜音 / 1=按鍵音 / 2=短命中音 / 3=完整戰術音效</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-cyan">F9</span></td>
+                <td><strong>連線/計分模式 (Score Mode)</strong></td>
+                <td>0 ~ 2</td>
+                <td>靶板內部硬體計分演算法與抗抖濾波係數</td>
+              </tr>
+              <tr>
+                <td><span class="pill pill-red">F10</span></td>
+                <td><strong>目標尺寸 (Target Size)</strong></td>
+                <td>0 ~ 2</td>
+                <td><strong>0 = 1x1 (單格)</strong> / <strong>1 = 2x2 (4格)</strong> / <strong>2 = 3x3 (9格)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert-box alert-warning">
+          <div class="alert-title">⚠️ 關鍵架構哲學：為什麼日常調校「不寫入 EEPROM」？</div>
+          Arduino MEGA 2560 內部 EEPROM 晶片寫入壽命約為 10 萬次。若每調整一次 F4 停留或顏色就寫入一次 EEPROM，長期教學與選手頻繁切換將造成硬體記憶體提早損壞。<br><br>
+          因此，在平板上進行的所有參數微調，預設透過 <code>CMD_WRITE_RAM</code> <strong>僅即時寫入 MEGA 的 SRAM</strong>。
+          <ul style="margin-left: 1.25rem; margin-top: 6px;">
+            <li><strong>極速生效（&lt; 5ms）</strong>，完全零硬體磨損。</li>
+            <li>靶機斷電重啟後，自動恢復為出場預設值。</li>
+            <li>如確實需要永久固化為開機預設值，需透過專屬之「永久寫入 Mega EEPROM」授權按鈕。</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Section 10: FAQ -->
+      <section id="sec-faq">
+        <h2>十、常見問題與故障排除 (FAQ)</h2>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-title">Q1：如何確認目前平板處於專業版 (PRO)？</div>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 6px;">
+            觀察畫面頂部 Header 欄位最快：頂欄為戰術深灰藍 (<span class="pill pill-cyan">#37474F</span>)，中央 Logo 為純白發光，版本號顯示 <strong>V2.56 PRO</strong>。若顯示白底黑字與 Personal，只需在頂部中央 Logo 連續快點 10 次即可切換。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-title">Q2：連線時顯示「靶機斷線」或搜尋不到靶機？</div>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 6px;">
+            1. 檢查靶機 12V 電源是否開啟，外框 LED 是否正常亮起。<br>
+            2. 確認平板 Wi-Fi 已連上靶場專屬基地台（如 <code>IronRange-RD</code>）。<br>
+            3. 點選 APP 畫面上方「連線」，底層服務會在 0.5 秒內完成 TCP 重建與版本偵測。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-title">Q3：手機掃描報告 QR Code 後，瀏覽器無法開啟頁面？</div>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 6px;">
+            <strong>原因：</strong>手機開啟了 4G/5G 行動數據且未連 Wi-Fi，導致無法連入內網。<br>
+            <strong>解法：</strong>請將手機連上與平板相同的場地 Wi-Fi；或者在平板設置頁將傳送模式切換為「<strong>📡 平板自建 AP 模式</strong>」，手機直連平板熱點即可高速下載。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom: 1rem;">
+          <div class="card-title">Q4：歸零射擊產生的熱圖彈著偏向一側，如何調鏡？</div>
+          <p style="font-size: 0.9rem; color: #cbd5e1; margin-top: 6px;">
+            直接參閱熱圖右側「<strong>瞄具校正自動診斷建議 (Sight Adjustment Advice)</strong>」。系統已內建反向修正向量計算：若彈著偏右下，系統會直接提示風偏向左（L）、高低向上（UP），並換算常見鏡規之建議調整格數（Click）。
+          </p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Global Footer -->
+  <footer>
+    <p>IRON-T1 Pro System Architecture & Ballistic Manual © 2026 FREESPACE / IRON TARGET. All Rights Reserved.</p>
+    <p style="margin-top: 4px; font-size: 0.78rem;">Designed for IPSC, IDPA, Military & Law Enforcement Tactical Training.</p>
+  </footer>
+
+  <!-- Script for Interactive Demo -->
+  <script>
+    // 1. Interactive 10x10 Heatmap Engine
+    const heatData = Array(10).fill(0).map(() => Array(10).fill(0));
+
+    function initHeatmapGrid() {
+      const grid = document.getElementById("interactiveHeatGrid");
+      grid.innerHTML = "";
+      for (let r = 9; r >= 0; r--) {
+        for (let c = 0; c < 10; c++) {
+          const cell = document.createElement("div");
+          cell.className = "grid-cell";
+          cell.dataset.r = r;
+          cell.dataset.c = c;
+          if ((r === 4 || r === 5) && (c === 4 || c === 5)) {
+            cell.classList.add("bullseye");
+          }
+          cell.onclick = () => onCellClicked(r, c);
+          grid.appendChild(cell);
+        }
+      }
+    }
+
+    function onCellClicked(r, c) {
+      heatData[r][c]++;
+      renderHeatmapState();
+    }
+
+    function loadHeatmapPreset(type) {
+      document.querySelectorAll(".btn-preset").forEach(b => b.classList.remove("active"));
+      event.target.classList.add("active");
+
+      // Reset
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          heatData[r][c] = 0;
+        }
+      }
+
+      if (type === "center") {
+        heatData[4][4] = 4;
+        heatData[4][5] = 6;
+        heatData[5][4] = 5;
+        heatData[5][5] = 4;
+        heatData[4][3] = 1;
+      } else if (type === "rightBottom") {
+        heatData[2][6] = 3;
+        heatData[2][7] = 4;
+        heatData[1][6] = 2;
+        heatData[3][7] = 3;
+        heatData[1][7] = 5;
+        heatData[2][8] = 2;
+        heatData[4][5] = 1;
+      } else if (type === "scattered") {
+        heatData[8][2] = 2;
+        heatData[7][6] = 3;
+        heatData[2][3] = 2;
+        heatData[3][8] = 3;
+        heatData[5][5] = 4;
+        heatData[4][4] = 3;
+        heatData[6][2] = 3;
+      }
+      renderHeatmapState();
+    }
+
+    function renderHeatmapState() {
+      let totalHits = 0;
+      let bullseyeHits = 0;
+      let sumX = 0, sumY = 0;
+      let points = [];
+
+      for (let r = 0; r < 10; r++) {
+        for (let c = 0; c < 10; c++) {
+          const count = heatData[r][c];
+          const cell = document.querySelector(`.grid-cell[data-r='${r}'][data-c='${c}']`);
+          if (!cell) continue;
+
+          cell.className = "grid-cell";
+          if ((r === 4 || r === 5) && (c === 4 || c === 5)) {
+            cell.classList.add("bullseye");
+          }
+
+          if (count > 0) {
+            cell.innerText = count;
+            if (count === 1) cell.classList.add("hit-1");
+            else if (count === 2) cell.classList.add("hit-2");
+            else if (count === 3) cell.classList.add("hit-3");
+            else cell.classList.add("hit-4plus");
+
+            totalHits += count;
+            if ((r === 4 || r === 5) && (c === 4 || c === 5)) {
+              bullseyeHits += count;
+            }
+            sumX += c * count;
+            sumY += r * count;
+            for (let i = 0; i < count; i++) points.push({ x: c, y: r });
+          } else {
+            cell.innerText = "";
+          }
+        }
+      }
+
+      // Calculations
+      document.getElementById("dispTotalShots").innerText = totalHits;
+      const hitRate = totalHits > 0 ? ((bullseyeHits / totalHits) * 100).toFixed(1) : "0.0";
+      document.getElementById("dispHitRate").innerText = hitRate + "%";
+
+      if (totalHits > 0) {
+        const meanX = (sumX / totalHits).toFixed(2);
+        const meanY = (sumY / totalHits).toFixed(2);
+        document.getElementById("dispMpi").innerText = `(${meanX}, ${meanY})`;
+
+        // Offsets relative to center (4.5, 4.5)
+        const offsetX = (meanX - 4.5) * 1.5; // assume each grid is 1.5 cm
+        const offsetY = (meanY - 4.5) * 1.5;
+
+        // CTC Max distance
+        let maxDist = 0;
+        for (let i = 0; i < points.length; i++) {
+          for (let j = i + 1; j < points.length; j++) {
+            const d = Math.hypot((points[i].x - points[j].x) * 1.5, (points[i].y - points[j].y) * 1.5);
+            if (d > maxDist) maxDist = d;
+          }
+        }
+        document.getElementById("dispCtc").innerText = (maxDist).toFixed(1) + " cm";
+
+        // RMS Radius
+        let sumDistSq = 0;
+        points.forEach(p => {
+          sumDistSq += Math.pow((p.x - meanX) * 1.5, 2) + Math.pow((p.y - meanY) * 1.5, 2);
+        });
+        const rms = Math.sqrt(sumDistSq / totalHits).toFixed(2);
+        document.getElementById("dispRms").innerText = rms + " cm";
+
+        // Estimated MOA at 10m
+        const moa = ((maxDist / 10) * 3.438).toFixed(1);
+        document.getElementById("dispMoa").innerText = moa + " MOA";
+
+        // Sight Adjustment Advice
+        let advice = [];
+        if (Math.abs(offsetX) < 0.4 && Math.abs(offsetY) < 0.4) {
+          advice.push("🎯 彈著群高度集中於靶心！準星歸零極佳，無須微調瞄具。");
+        } else {
+          if (offsetX > 0.4) advice.push(`風偏偏右（+${offsetX.toFixed(1)}cm）➔ 瞄具旋鈕請向 <strong>【左 (LEFT)】</strong> 轉動約 ${Math.round(offsetX * 2.2)} 格 (Click)。`);
+          else if (offsetX < -0.4) advice.push(`風偏偏左（${offsetX.toFixed(1)}cm）➔ 瞄具旋鈕請向 <strong>【右 (RIGHT)】</strong> 轉動約 ${Math.round(Math.abs(offsetX) * 2.2)} 格 (Click)。`);
+
+          if (offsetY > 0.4) advice.push(`高低偏上（+${offsetY.toFixed(1)}cm）➔ 瞄具旋鈕請向 <strong>【下 (DOWN)】</strong> 轉動約 ${Math.round(offsetY * 2.2)} 格 (Click)。`);
+          else if (offsetY < -0.4) advice.push(`高低偏下（${offsetY.toFixed(1)}cm）➔ 瞄具旋鈕請向 <strong>【上 (UP)】</strong> 轉動約 ${Math.round(Math.abs(offsetY) * 2.2)} 格 (Click)；注意是否為急扣板機。`);
+        }
+        document.getElementById("dispSightAdvice").innerHTML = advice.join("<br>");
+      } else {
+        document.getElementById("dispMpi").innerText = "--";
+        document.getElementById("dispCtc").innerText = "--";
+        document.getElementById("dispRms").innerText = "--";
+        document.getElementById("dispMoa").innerText = "--";
+        document.getElementById("dispSightAdvice").innerText = "尚未有任何射擊命中資料。請點擊方格或選擇上方情境按鈕。";
+      }
+    }
+
+    // 2. Simulated 10-tap unlock logic
+    let simulatedTapCount = 0;
+    let lastTapTime = 0;
+
+    function handleSimulatedTap() {
+      const now = Date.now();
+      if (now - lastTapTime > 1800) {
+        simulatedTapCount = 1;
+      } else {
+        simulatedTapCount++;
+      }
+      lastTapTime = now;
+
+      document.getElementById("tapCounterText").innerText = `點擊計數：${simulatedTapCount} / 10`;
+
+      if (simulatedTapCount >= 10) {
+        simulatedTapCount = 0;
+        document.getElementById("tapCounterText").innerText = `點擊計數：10 / 10 (觸發授權)`;
+        document.getElementById("tapResultText").innerText = "🎉 成功觸發！已彈出「選擇執行版本：[0]娛樂版 / [1]專業版」對話框！";
+        setTimeout(() => {
+          document.getElementById("tapResultText").innerText = "";
+        }, 5000);
+      }
+    }
+
+    // 3. Search Filter in Sidebar
+    function filterManualSections() {
+      const input = document.getElementById("manualSearchInput").value.toLowerCase();
+      const links = document.querySelectorAll("#navMenuList .nav-item");
+      links.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        if (text.includes(input)) {
+          item.style.display = "block";
+        } else {
+          item.style.display = "none";
+        }
+      });
+    }
+
+    // Initialize on load
+    window.addEventListener("DOMContentLoaded", () => {
+      initHeatmapGrid();
+      loadHeatmapPreset("center");
+    });
+  </script>
+</body>
+</html>
